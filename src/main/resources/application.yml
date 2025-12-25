@@ -1,0 +1,22 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/db_wechatmail-v1?serverTimezone=Asia/Shanghai
+    username: root
+    password: 87609215Bb@
+
+mybatis-plus:
+  global-config:
+    db-config:
+      id-type: auto  #id????????io??
+  configuration:
+    map-underscore-to-camel-case: false #??????
+    auto-mapping-behavior: full #???????????
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath:mybatis/mapper/*.xml
