@@ -1,7 +1,10 @@
 package com.wechatmall.config;
 
 
+import com.wechatmall.interceptor.SysInterceptor;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
@@ -19,5 +22,17 @@ public class WebAppConfigurer implements WebMvcConfigurer {
         registry.addResourceHandler("/image/productIntroImgs/**").addResourceLocations("file:D:\\wechatmall-v1\\productIntroImgs\\");
         registry.addResourceHandler("/image/productParaImgs/**").addResourceLocations("file:D:\\wechatmall-v1\\productParaImgs\\");
 
+    }
+
+    @Bean
+    public SysInterceptor sysInterceptor(){
+        return new SysInterceptor();
+    }
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        String [] patterns=new String[]{"/adminLogin","/product/**","/bigType/**","/user/wxlogin","/weixinpay/**"};
+        registry.addInterceptor(sysInterceptor())
+                .addPathPatterns("/**")
+                .excludePathPatterns(patterns);
     }
 }

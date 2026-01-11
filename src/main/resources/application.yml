@@ -20,3 +20,8 @@ mybatis-plus:
     auto-mapping-behavior: full #???????????
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
   mapper-locations: classpath:mybatis/mapper/*.xml
+
+weixin:
+  jscode2sessionUrl: https://api.weixin.qq.com/sns/jscode2session
+  appid: wx4fe44a5d90ff0938
+  secret: ec6865370b00c652616a2e6ec1b8ae8a
